@@ -1,12 +1,15 @@
+//Frontend\itjob\src\pages\dashboard\company\job\create\page.tsx
 import { useCallback, useEffect, useReducer, useState } from "react"
-import { Link, redirect } from "react-router";
+import { Link, redirect, useNavigate } from "react-router";
 import api from "../../../../../utils/api";
 import { formReducer, handleFieldChange, handleFileChange } from "../../../../../utils/formUtils";
 import { validate, validateEmpty, validateEmptyList, validateLowerBound, validateUpperBound } from "../../../../../utils/validateForms";
 import axios from "axios";
 import type { Location } from "@/types";
+import { useFilePicker } from 'use-file-picker';
 
 export default function CompanyManageJobCreatePage() {
+  const navigate = useNavigate();
   const [location, setLocation] = useState(Array<Location>);
   const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
   useEffect(() => {
@@ -49,6 +52,21 @@ export default function CompanyManageJobCreatePage() {
   }
   const [state, dispatch] = useReducer(formReducer(defaultJob), defaultJob)
   const { data, error, isLoading, status } = state;
+  const {openFilePicker, filesContent, loading, errors: fileErrors} =  useFilePicker({
+    readAs: 'DataURL', // <-- Yêu cầu nó đọc file sang Data URL (giống code cũ)
+    accept: 'image/*',
+    multiple: true,
+  });
+  useEffect(() => {
+    dispatch({
+      type: 'CHANGE_FIELD',
+        field: 'images', 
+        // filesContent là mảng [{ name: '...', content: 'data:image/...' }]
+        // Chúng ta chỉ lấy 'content' (chính là Data URL string)
+        value: filesContent.map(file => file.content) 
+      
+    });
+  }, [filesContent]);
   /**
    * The main handler for the file input's onChange event.
    */
@@ -131,7 +149,7 @@ export default function CompanyManageJobCreatePage() {
         payload: "Tạo công việc mới thành công!"
 
       })
-      redirect("/dashboard/company/job")
+      navigate("/dashboard/company/job")
     } catch (error: any) {
       dispatch({
         type: "SUBMIT_FAILURE",
@@ -283,15 +301,38 @@ export default function CompanyManageJobCreatePage() {
             <label htmlFor="images" aria-required className="block font-[500] text-[14px] text-black mb-[5px] required">
               Danh sách ảnh
             </label>
-            <input
-              type="file"
-              name="images"
-              id="images"
-              onChange={handleFileChange(dispatch)}
-              accept="image/*"
-              multiple
-              className=""
-            />
+            <div>
+              {/* Nút bấm để mở File Picker */}
+              <button 
+                type="button" 
+                onClick={() => openFilePicker()}
+                className="h-[46px] rounded-[4px] border border-[#DEDEDE] px-[20px] text-[14px] font-[500] text-black bg-white hover:bg-gray-50"
+              >
+                {loading ? "Đang tải..." : "Chọn ảnh"}
+              </button>
+
+              {/* (Tùy chọn) Nút Xóa */}
+              {data.images.length > 0 && (
+                <button 
+                  type="button" 
+                  onClick={() => clear()}
+                  className="ml-2 h-[46px] rounded-[4px] border border-red-300 px-[20px] text-[14px] font-[500] text-red-600 bg-white hover:bg-red-50"
+                >
+                  Xóa
+                </button>
+              )}
+            </div>
+            <div className="flex flex-wrap gap-4">
+              {data.images.map((dataUrl: string, index: number) => (
+                <img 
+                  key={index} 
+                  src={dataUrl} 
+                  alt={`preview ${index}`} 
+                  className="w-24 h-24 object-cover rounded-md border" 
+                />
+              ))}
+            </div>
+            {fileErrors.length > 0 && <div className="text-red-400">Lỗi file: {fileErrors[0].name} có thể quá lớn.</div>}
             {error.images && <div className="text-red-400">{error.images}</div>}
           </div>
           <div className="sm:col-span-2">
