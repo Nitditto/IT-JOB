@@ -52,8 +52,8 @@ export default function CompanyManageCVListPage() {
         const fetchData = async () => {
             if (!id) return;
             try {
-                // Lấy thông tin Job
-                const jobRes = await axios.get(`${BACKEND_URL}/job/${id}`);
+                const jobRes = await axios.get(`${BACKEND_URL}/job/get/${id}`);
+                // const jobRes = await api.get(`/job/get/${id}`);
                 setJobInfo(jobRes.data);
 
                 // Lấy danh sách CV (Cần Token)
@@ -109,7 +109,7 @@ export default function CompanyManageCVListPage() {
                     <h1 className="text-[28px] font-bold text-[#121212]">
                         Quản lý CV
                     </h1>
-                    {/* <div className="mt-[20px] rounded-[8px] border border-[#DEDEDE] p-[20px] bg-white">
+                    <div className="mt-[20px] rounded-[8px] border border-[#DEDEDE] p-[20px] bg-white">
                         <div className="mb-[20px] text-[20px] font-bold">
                             Thông tin công việc
                         </div>
@@ -140,7 +140,7 @@ export default function CompanyManageCVListPage() {
                         >
                             Xem bài đăng tuyển dụng
                         </Link>
-                    </div> */}
+                    </div>
                     <div className="rounded-[8px] border border-[#DEDEDE] p-[20px] bg-white shadow-sm">
                         <h2 className="mb-4 text-[20px] font-bold border-b pb-2">Thông tin tuyển dụng</h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-y-2 text-[15px]">
