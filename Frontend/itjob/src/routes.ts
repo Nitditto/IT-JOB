@@ -27,8 +27,26 @@ export default [
   route("/company-register", "./pages/company-register/page.tsx"),
 
   route("/cv/templates", "./pages/cv/templates/page.tsx"),
+  route("/cv/guide", "./pages/cv/guide/page.tsx"),
+  route("/cv/cover-letters", "./pages/cv/cover-letters/page.tsx"),
   route('/cv/builder', './pages/cv/builder/page.tsx'),
   route('/cv/upload-review', './pages/cv/upload-review/page.tsx'),
+
+  route("/recommended", "./pages/recommended/page.tsx"),
+  route("/pro", "./pages/pro/page.tsx"),
+
+  route("/blog", "./pages/blog/page.tsx"),
+  route("/blog/:slug", "./pages/blog/detail/page.tsx"),
+
+  route("/tools", "./pages/tools/page.tsx"),
+  route("/tools/gross-net", "./pages/tools/gross-net/page.tsx"),
+  route("/tools/income-tax", "./pages/tools/income-tax/page.tsx"),
+  route("/tools/unemployment-insurance", "./pages/tools/unemployment-insurance/page.tsx"),
+  route("/tools/social-insurance", "./pages/tools/social-insurance/page.tsx"),
+  route("/tools/compound-interest", "./pages/tools/compound-interest/page.tsx"),
+  route("/tools/savings-plan", "./pages/tools/savings-plan/page.tsx"),
+  route("/tools/salary-lookup", "./pages/tools/salary-lookup/page.tsx"),
+  route("/tools/interview-questions", "./pages/tools/interview-questions/page.tsx"),
 
   route("/dashboard", "./pages/dashboard/page.tsx", [
     {
