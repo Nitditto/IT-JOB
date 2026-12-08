@@ -4,15 +4,12 @@ import { HeaderMenu } from './HeaderMenu';
 import HeaderHoverItem from './HeaderHoverItem';
 import HeaderItem from './HeaderItem';
 import { useAuth } from '../../context/AuthContext';
-import api from '../../utils/api';
-import { Moon, Sun, Menu, X, User, Settings, Briefcase, FileText, Building2 } from 'lucide-react';
+import { MegaNav, MobileNav } from './MegaNav';
+import { Menu, X, User, Settings } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 
 export const Header = () => {
   const { isAuthenticated, user } = useAuth();
-  const [topCompanies, setTopCompanies] = useState([]);
-  const [tagList, setTagList] = useState([]);
-  const [isDark, setIsDark] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -25,21 +22,6 @@ export const Header = () => {
 
   
 
-  const fetchTopCompanies = async () => {
-    try {
-      const response = await api.get(`/companies?limit=3`);
-      setTopCompanies(response.data);
-      const tagRes = await api.get(`/jobs/tags`);
-      setTagList(tagRes.data);
-    } catch (error) {
-      console.error("Lỗi:", error);
-    }
-  };
-
-  useEffect(() => {
-    fetchTopCompanies();
-  }, []);
-
   const logoutFunction = () => {
     localStorage.removeItem('token');
     window.location.reload();
@@ -48,45 +30,16 @@ export const Header = () => {
 
   return (
     <>
-      <header className={`sticky top-0 z-50 transition-all duration-300 bg-white shadow-sm`}>
+      <header className={`sticky top-0 z-50 border-b border-slate-200/70 bg-white/85 backdrop-blur-md transition-shadow duration-300 dark:border-slate-800 dark:bg-slate-950/85 ${scrolled ? "shadow-card" : ""}`}>
         <div className="container">
           <div className="flex justify-between items-center h-16">
             {/* Left: Logo + Nav */}
-            <div className="flex items-center gap-x-8">
+            <div className="flex items-center gap-x-6 self-stretch">
               <Link to="/" className="flex items-center gap-2 group">
-                <img src="/assets/images/logo_sidebar.svg" alt="IT.JOB Logo" className="h-8 group-hover:opacity-80 transition-opacity" />
+                <img src="/assets/images/itjob-horizontal-color.svg" alt="IT.JOB" width="106" height="32" className="h-8 w-auto group-hover:opacity-80 transition-opacity" />
               </Link>
 
-              <nav className="hidden lg:flex items-center gap-x-1">
-                <HeaderHoverItem toHref='/search' linkText='Tìm việc làm'>
-                  <HeaderMenu>
-                    <HeaderItem to='/search' linkText='Việc làm mới nhất' />
-                    {Array.isArray(tagList) && tagList.slice(0, 4).sort((a: any, b: any) => b.jobCount - a.jobCount).map((value: any, index) => (
-                      <HeaderItem key={index} to={`/search?tags=${value["tag"]}`} linkText={`Việc làm ${value["tag"]}`} />
-                    ))}
-                    <HeaderItem to='/search?location=HN' linkText='Việc làm tại Hà Nội' />
-                    <HeaderItem to='/search?location=SG' linkText='Việc làm tại Hồ Chí Minh' />
-                  </HeaderMenu>
-                </HeaderHoverItem>
-
-                <HeaderHoverItem toHref='#' linkText='Hồ sơ & CV'>
-                  <HeaderMenu>
-                    <HeaderItem to='/cv/templates' linkText='Mẫu CV' />
-                    <HeaderItem to='/dashboard/cv' linkText='Quản lý CV' />
-                    <HeaderItem to='/cv/upload-review' linkText='AI Đánh giá CV' />
-                    <HeaderItem to='/dashboard/settings/user-profile' linkText='Cập nhật hồ sơ' />
-                  </HeaderMenu>
-                </HeaderHoverItem>
-
-                <HeaderHoverItem toHref='#' linkText='Công ty'>
-                  <HeaderMenu>
-                    <HeaderItem to='/companies' linkText='Danh sách công ty' />
-                    {Array.isArray(topCompanies) && topCompanies.map((value: any, index) => (
-                      <HeaderItem key={index} to={`/search?companyID=${value.id}`} linkText={value.name} />
-                    ))}
-                  </HeaderMenu>
-                </HeaderHoverItem>
-              </nav>
+              <MegaNav />
             </div>
 
             {/* Right: Actions */}
@@ -99,7 +52,7 @@ export const Header = () => {
                     {/* User Info Header */}
                     <li className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 mx-2 mb-1">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-slate-900 dark:bg-slate-700 flex items-center justify-center text-white font-bold text-sm">
+                        <div className="w-10 h-10 rounded-full bg-indigo-600 dark:bg-slate-700 flex items-center justify-center text-white font-bold text-sm">
                           {user.name?.charAt(0)?.toUpperCase() || 'U'}
                         </div>
                         <div>
@@ -139,19 +92,19 @@ export const Header = () => {
                 <>
                   <Link
                     to="/company-register"
-                    className="hidden lg:inline-flex items-center px-4 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                    className="hidden min-[1536px]:inline-flex items-center px-4 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                   >
                     Nhà Tuyển Dụng
                   </Link>
                   <Link
                     to="/register"
-                    className="hidden sm:inline-flex items-center px-4 py-2 rounded-lg border border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950 transition-all text-sm font-semibold"
+                    className="hidden sm:inline-flex items-center px-5 py-2 rounded-full border border-indigo-600 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950 transition-all text-sm font-semibold"
                   >
                     Đăng ký
                   </Link>
                   <Link
                     to="/login"
-                    className="inline-flex items-center px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition-all shadow-sm text-sm font-semibold"
+                    className="inline-flex items-center px-5 py-2 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white transition-all text-sm font-semibold"
                   >
                     Đăng nhập
                   </Link>
@@ -181,15 +134,7 @@ export const Header = () => {
               className="lg:hidden overflow-hidden border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-950"
             >
               <nav className="container py-4 space-y-1">
-                <Link to="/search" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors">
-                  <Briefcase size={18} className="text-indigo-500" /> Tìm việc làm
-                </Link>
-                <Link to="/cv/templates" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors">
-                  <FileText size={18} className="text-slate-500" /> Hồ sơ & CV
-                </Link>
-                <Link to="/search" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors">
-                  <Building2 size={18} className="text-emerald-500" /> Công ty
-                </Link>
+                <MobileNav onNavigate={() => setMobileMenuOpen(false)} />
                 {isAuthenticated && user && (
                   <>
                     <div className="border-t border-slate-100 dark:border-slate-800 my-2" />
