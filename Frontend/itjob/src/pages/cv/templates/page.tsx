@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { FaRegFileAlt, FaMagic, FaEye, FaCheck } from "react-icons/fa";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import CVPreviewModal from "@/components/cv/CVPreviewModal";
 
 export default function CVTemplatesPage() {
@@ -69,6 +69,19 @@ export default function CVTemplatesPage() {
         }
     ];
 
+    const [searchParams, setSearchParams] = useSearchParams();
+    const activeTag = searchParams.get("tag");
+    const FILTERS = [
+        { label: "Tất cả mẫu CV", tag: null },
+        { label: "IT / Phần mềm", tag: "IT" },
+        { label: "Kinh doanh / Marketing", tag: "Kinh doanh" },
+        { label: "Quản lý", tag: "Quản lý" },
+        { label: "Tối giản", tag: "Tối giản" },
+    ];
+    const visibleTemplates = activeTag
+        ? templates.filter(t => t.tags.includes(activeTag) || (activeTag === "Kinh doanh" && t.tags.includes("Marketing")))
+        : templates;
+
     // State to track which templates have saved progress
     const [savedTemplates, setSavedTemplates] = useState<string[]>([]);
 
@@ -101,26 +114,34 @@ export default function CVTemplatesPage() {
                     </div>
                 </div>
 
-                {/* Filters/Categories (Mock) */}
                 <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
-                    <button className="px-5 py-2 rounded-full bg-indigo-600 text-white font-medium text-sm whitespace-nowrap shadow-sm shadow-indigo-200">Tất cả mẫu CV</button>
-                    <button className="px-5 py-2 rounded-full bg-white border border-slate-200 text-slate-600 font-medium hover:bg-slate-50 hover:border-slate-300 text-sm whitespace-nowrap transition-colors">IT / Phần mềm (2)</button>
-                    <button className="px-5 py-2 rounded-full bg-white border border-slate-200 text-slate-600 font-medium hover:bg-slate-50 hover:border-slate-300 text-sm whitespace-nowrap transition-colors">Marketing / Sale (1)</button>
-                    <button className="px-5 py-2 rounded-full bg-white border border-slate-200 text-slate-600 font-medium hover:bg-slate-50 hover:border-slate-300 text-sm whitespace-nowrap transition-colors">Thiết kế / Sáng tạo (1)</button>
+                    {FILTERS.map(f => (
+                        <button
+                            key={f.label}
+                            type="button"
+                            onClick={() => setSearchParams(f.tag ? { tag: f.tag } : {})}
+                            className={`px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${activeTag === f.tag ? "bg-indigo-600 text-white" : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 hover:border-slate-300"}`}
+                        >
+                            {f.label}
+                        </button>
+                    ))}
                 </div>
 
                 {/* Templates Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                    {templates.map((tpl) => {
+                    {visibleTemplates.map((tpl) => {
                         const hasProgress = savedTemplates.includes(tpl.id);
                         return (
                             <div key={tpl.id} className="group flex flex-col bg-white rounded-xl border border-slate-200 overflow-hidden hover:border-indigo-300 transition-all duration-300">
                                 {/* Thumbnail Container */}
                                 <div className="relative aspect-[1/1.4] bg-slate-100 overflow-hidden">
+                                    <FaRegFileAlt aria-hidden className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-5xl text-slate-300" />
                                     <img
                                         src={tpl.thumbnail}
                                         alt={tpl.name}
-                                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                        loading="lazy"
+                                        onError={(e) => { e.currentTarget.style.display = "none"; }}
+                                        className="relative w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                                     />
 
                                     {/* Overlay actions */}
