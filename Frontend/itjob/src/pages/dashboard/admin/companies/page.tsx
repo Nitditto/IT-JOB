@@ -72,28 +72,28 @@ export default function AdminCompanyListPage() {
                         <table className="w-full border-collapse text-left">
                             <thead>
                                 <tr className="border-b border-slate-200 bg-slate-50 text-slate-600">
-                                    <th className="px-6 py-4 text-xs font-bold tracking-wider uppercase">
+                                    <th className="whitespace-nowrap px-6 py-4 text-xs font-bold tracking-wider uppercase">
                                         ID
                                     </th>
-                                    <th className="px-6 py-4 text-xs font-bold tracking-wider uppercase">
+                                    <th className="whitespace-nowrap px-6 py-4 text-xs font-bold tracking-wider uppercase">
                                         Công ty
                                     </th>
-                                    <th className="px-6 py-4 text-xs font-bold tracking-wider uppercase">
+                                    <th className="whitespace-nowrap px-6 py-4 text-xs font-bold tracking-wider uppercase">
                                         Địa chỉ
                                     </th>
-                                    <th className="px-6 py-4 text-xs font-bold tracking-wider uppercase">
+                                    <th className="whitespace-nowrap px-6 py-4 text-xs font-bold tracking-wider uppercase">
                                         Liên hệ
                                     </th>
-                                    <th className="px-6 py-4 text-center text-xs font-bold tracking-wider uppercase">
+                                    <th className="whitespace-nowrap px-6 py-4 text-center text-xs font-bold tracking-wider uppercase">
                                         Việc làm
                                     </th>
-                                    <th className="px-6 py-4 text-xs font-bold tracking-wider uppercase">
+                                    <th className="whitespace-nowrap px-6 py-4 text-xs font-bold tracking-wider uppercase">
                                         Mô hình & Quy mô
                                     </th>
-                                    <th className="px-6 py-4 text-xs font-bold tracking-wider uppercase">
+                                    <th className="whitespace-nowrap px-6 py-4 text-xs font-bold tracking-wider uppercase">
                                         Lịch làm việc
                                     </th>
-                                    <th className="px-6 py-4 text-xs font-bold tracking-wider uppercase">
+                                    <th className="whitespace-nowrap px-6 py-4 text-xs font-bold tracking-wider uppercase">
                                         OT
                                     </th>
                                 </tr>
