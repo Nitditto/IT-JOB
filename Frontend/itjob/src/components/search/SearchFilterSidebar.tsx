@@ -169,7 +169,7 @@ export const SearchFilterSidebar = ({ searchParams, setSearchParams }: SearchFil
                   aria-pressed={active}
                   className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
                     active
-                      ? "border-slate-900 bg-slate-900 text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900"
+                      ? "border-indigo-600 bg-indigo-600 text-white dark:border-indigo-400 dark:bg-indigo-400 dark:text-slate-900"
                       : "border-slate-200 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
                   }`}
                 >

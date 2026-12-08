@@ -10,13 +10,31 @@ import { useEffect, useState } from "react";
 import type { JobFilterParams } from '../../types'
 import { useSearchParams } from "react-router";
 import { motion } from "framer-motion";
-import { Search, Briefcase, MapPin, Tag, UserCheck, DollarSign, LayoutGrid, List, SlidersHorizontal } from "lucide-react";
+import { Search, Briefcase, MapPin, Tag, UserCheck, DollarSign, LayoutGrid, List, SlidersHorizontal, X } from "lucide-react";
 import translation from "@/utils/translation";
 
 
 type ViewMode = "grid" | "list";
 const VIEW_MODE_STORAGE_KEY = "search.viewMode";
 const SEARCH_PAGE_SIZE = 12;
+
+const SORT_OPTIONS = [
+  { value: "", label: "Phù hợp nhất" },
+  { value: "newest", label: "Mới nhất" },
+  { value: "salary", label: "Lương cao nhất" },
+  { value: "deadline", label: "Sắp hết hạn" },
+  { value: "applied", label: "Nhiều người ứng tuyển" },
+];
+const SORT_DIRECTIONS: Record<string, "asc" | "desc"> = { deadline: "asc" };
+
+const QUICK_FILTERS = [
+  { key: "urgent", value: "true", label: "Tuyển gấp" },
+  { key: "featured", value: "true", label: "Nổi bật" },
+  { key: "workstyle", value: "remote", label: "Làm từ xa" },
+  { key: "position", value: "fresher", label: "Fresher" },
+  { key: "employmentType", value: "internship", label: "Thực tập" },
+];
+const FILTER_PARAM_KEYS = ["position", "workstyle", "employmentType", "tags", "category", "minSalary", "maxSalary", "featured", "urgent"];
 
 const readStoredViewMode = (): ViewMode => {
   try {
@@ -68,7 +86,11 @@ export default function SearchPage() {
       ...(getArray('employmentType') && { employmentType: getArray('employmentType') }),
       ...(searchParams.get('featured') === 'true' && { featured: true }),
       ...(searchParams.get('urgent') === 'true' && { urgent: true }),
-      ...(getNumber('companyID') && { companyID: getNumber('companyID') })
+      ...(getNumber('companyID') && { companyID: getNumber('companyID') }),
+      ...(getString('sortBy') && {
+        sortBy: getString('sortBy') as JobFilterParams['sortBy'],
+        sortDirection: SORT_DIRECTIONS[getString('sortBy') as string] ?? 'desc',
+      }),
     };
   };
   const [jobList, setJobList] = useState([]);
@@ -95,6 +117,40 @@ export default function SearchPage() {
     fetchJobs(currentFilters);
     setPage(parseInt(searchParams.get("page") ?? "1"));
   }, [searchParams]);
+
+  const updateParams = (mutate: (next: URLSearchParams) => void) => {
+    const next = new URLSearchParams(searchParams);
+    mutate(next);
+    next.delete("page");
+    setSearchParams(next);
+  };
+
+  const hasParamValue = (key: string, value: string) => searchParams.getAll(key).includes(value);
+
+  const toggleQuickFilter = (key: string, value: string) =>
+    updateParams((next) => {
+      const remaining = next.getAll(key).filter((item) => item !== value);
+      next.delete(key);
+      remaining.forEach((item) => next.append(key, item));
+      if (!hasParamValue(key, value)) next.append(key, value);
+    });
+
+  const removeFilter = (key: string, value: string) =>
+    updateParams((next) => {
+      const remaining = next.getAll(key).filter((item) => item !== value);
+      next.delete(key);
+      remaining.forEach((item) => next.append(key, item));
+      if (key === "minSalary" || key === "maxSalary") {
+        next.delete("minSalary");
+        next.delete("maxSalary");
+      }
+    });
+
+  const changeSort = (value: string) =>
+    updateParams((next) => (value ? next.set("sortBy", value) : next.delete("sortBy")));
+
+  const clearFilters = () => updateParams((next) => FILTER_PARAM_KEYS.forEach((key) => next.delete(key)));
+  const hasActiveFilters = FILTER_PARAM_KEYS.some((key) => searchParams.has(key));
 
   return (
     <div className="bg-background text-foreground transition-colors duration-300">
@@ -163,10 +219,17 @@ export default function SearchPage() {
                     }
 
                     return (
-                      <div key={index} className="flex items-center gap-1.5 px-2.5 py-1 bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400">
+                      <button
+                        key={index}
+                        type="button"
+                        onClick={() => removeFilter(key, value)}
+                        aria-label={`Bỏ lọc ${label}`}
+                        className="flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 transition-colors hover:bg-indigo-100 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300"
+                      >
                         {icon}
                         <span>{label}</span>
-                      </div>
+                        <X size={12} />
+                      </button>
                     );
                   })}
                 </div>
@@ -182,7 +245,7 @@ export default function SearchPage() {
                   aria-label={label}
                   className={`flex h-8 w-8 items-center justify-center rounded-md transition-colors ${
                     viewMode === mode
-                      ? "bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900"
+                      ? "bg-indigo-600 text-white dark:bg-indigo-400 dark:text-slate-900"
                       : "text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
                   }`}
                 >
@@ -190,6 +253,44 @@ export default function SearchPage() {
                 </button>
               ))}
             </div>
+          </div>
+
+          <div className="mb-5 flex flex-wrap items-center gap-2 border-b border-slate-200 pb-5 dark:border-slate-800">
+            {QUICK_FILTERS.map(({ key, value, label }) => {
+              const active = hasParamValue(key, value);
+              return (
+                <button
+                  key={`${key}-${value}`}
+                  type="button"
+                  onClick={() => toggleQuickFilter(key, value)}
+                  aria-pressed={active}
+                  className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+                    active
+                      ? "border-indigo-600 bg-indigo-600 text-white"
+                      : "border-slate-300 bg-white text-slate-700 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+            {hasActiveFilters && (
+              <button type="button" onClick={clearFilters} className="px-2 text-sm font-medium text-indigo-600 hover:underline">
+                Xóa bộ lọc
+              </button>
+            )}
+            <label className="ml-auto flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+              Sắp xếp
+              <select
+                value={searchParams.get("sortBy") ?? ""}
+                onChange={(event) => changeSort(event.target.value)}
+                className="h-9 rounded-lg border border-slate-300 px-3 text-sm font-medium text-slate-800 dark:border-slate-700 dark:text-slate-200"
+              >
+                {SORT_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>{option.label}</option>
+                ))}
+              </select>
+            </label>
           </div>
 
           <div className="grid items-start gap-6 lg:grid-cols-[280px_1fr]">

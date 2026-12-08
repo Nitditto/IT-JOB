@@ -99,10 +99,10 @@ export default function CompanyManageCVListPage() {
         <>
             <div className="mx-8 w-[90%] py-[60px]">
                 <div className="mb-[20px] flex flex-wrap flex-col  justify-between gap-[20px]">
-                    <h1 className="text-[28px] font-bold text-[#121212]">
+                    <h1 className="text-[28px] font-bold text-slate-900">
                         Quản lý CV
                     </h1>
-                    <div className="rounded-[8px] border border-[#DEDEDE] p-[20px] bg-white shadow-sm">
+                    <div className="rounded-[8px] border border-slate-200 p-[20px] bg-white shadow-sm">
                         <h2 className="mb-4 text-[20px] font-bold border-b pb-2">Thông tin tuyển dụng</h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-y-2 text-[15px]">
                             <div className="font-bold text-lg text-blue-600 col-span-2">{jobInfo.name}</div>
@@ -117,7 +117,7 @@ export default function CompanyManageCVListPage() {
                             </div>
                             <Link
                                 to={`/job/${id}`}
-                                className="text-[14px] font-[400] text-[#0088FF] underline mt-2"
+                                className="mt-2 whitespace-nowrap text-[14px] font-[400] text-indigo-600 underline"
                             >
                                 Xem bài đăng tuyển dụng
                             </Link>
@@ -133,7 +133,7 @@ export default function CompanyManageCVListPage() {
                 <>
                 <div className="grid grid-cols-1 gap-[30px] sm:grid-cols-2 lg:grid-cols-3">
                     {cvList.slice((page-1)*6, page*6).map((cv, index) => (
-                        <div key={index} className="relative flex flex-col rounded-[8px] border border-[#DEDEDE] bg-white shadow-sm transition-all overflow-hidden">
+                        <div key={index} className="relative flex flex-col rounded-[8px] border border-slate-200 bg-white shadow-sm transition-all overflow-hidden">
                             {/* Màu trạng thái */}
                             <div className={`h-2 w-full ${
                                 cv.status === 'APPROVED' ? 'bg-green-500' : 
@@ -141,7 +141,7 @@ export default function CompanyManageCVListPage() {
                             }`}></div>
 
                             <div className="p-5 flex flex-col h-full">
-                                <h3 className="text-center text-[18px] font-[700] text-[#121212] mb-2 truncate" title={cv.name}>
+                                <h3 className="text-center text-[18px] font-[700] text-slate-900 mb-2 truncate" title={cv.name}>
                                     {cv.name}
                                 </h3>
                                 
@@ -159,7 +159,7 @@ export default function CompanyManageCVListPage() {
                                 <div className="mt-auto pt-6 flex flex-wrap items-center justify-center gap-3">
                                     <Link
                                         to={`./${cv["accountID"]}`}
-                                        className="rounded-[4px] bg-[#0088FF] px-4 py-2 text-[14px] font-medium text-white hover:bg-blue-600 transition-colors"
+                                        className="rounded-[4px] bg-indigo-600 px-4 py-2 text-[14px] font-medium text-white hover:bg-blue-600 transition-colors"
                                     >
                                         Xem chi tiết
                                     </Link>
@@ -169,13 +169,13 @@ export default function CompanyManageCVListPage() {
                                         <>
                                             <button 
                                                 onClick={() => handleQuickUpdate(cv, 'APPROVED')}
-                                                className="rounded-[4px] bg-[#9FDB7C] px-4 py-2 text-[14px] font-medium text-black hover:bg-green-400 transition-colors"
+                                                className="rounded-[4px] bg-emerald-400 px-4 py-2 text-[14px] font-medium text-slate-900 hover:bg-green-400 transition-colors"
                                             >
                                                 Nhận
                                             </button>
                                             <button 
                                                 onClick={() => handleQuickUpdate(cv, 'REJECTED')}
-                                                className="rounded-[4px] bg-[#FF5100] px-4 py-2 text-[14px] font-medium text-white hover:bg-orange-600 transition-colors"
+                                                className="rounded-[4px] bg-orange-600 px-4 py-2 text-[14px] font-medium text-white hover:bg-orange-600 transition-colors"
                                             >
                                                 Từ chối
                                             </button>

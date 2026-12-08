@@ -49,7 +49,7 @@ export const JobAlertWidget = ({ searchParams }: { searchParams: URLSearchParams
 
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-slate-900 text-white dark:bg-slate-700">
+      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-600 text-white dark:bg-slate-700">
         <BellRing size={20} />
       </div>
       <h3 className="font-semibold text-slate-900 dark:text-white">Nhận thông báo việc làm mới</h3>
@@ -62,7 +62,7 @@ export const JobAlertWidget = ({ searchParams }: { searchParams: URLSearchParams
           type="button"
           onClick={createAlert}
           disabled={saving}
-          className="mt-4 w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:opacity-60 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
+          className="mt-4 w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 disabled:opacity-60 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
         >
           {saving ? "Đang tạo..." : "Tạo thông báo từ bộ lọc"}
         </button>

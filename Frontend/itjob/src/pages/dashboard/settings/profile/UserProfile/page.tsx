@@ -143,7 +143,7 @@ export default function UserManageProfilePage() {
                             <button 
                                 type="button"
                                 onClick={() => openFilePicker()}
-                                className="absolute bottom-1 right-1 bg-blue-600 text-white p-2 rounded-full hover:bg-blue-700 transition-all shadow-sm border-2 border-white cursor-pointer"
+                                className="absolute bottom-1 right-1 bg-blue-600 text-white p-2 rounded-full hover:bg-indigo-700 transition-all shadow-sm border-2 border-white cursor-pointer"
                                 title="Đổi ảnh đại diện"
                             >
                                 <FaPen size={12} />
@@ -261,7 +261,7 @@ export default function UserManageProfilePage() {
                             <button 
                                 type="submit"
                                 disabled={isLoading} 
-                                className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-6 rounded transition-colors disabled:bg-blue-300 min-w-[120px]"
+                                className="bg-blue-600 hover:bg-indigo-700 text-white font-bold py-2.5 px-6 rounded transition-colors disabled:bg-blue-300 min-w-[120px]"
                             >
                                 {isLoading ? "Đang lưu..." : "Lưu thay đổi"}
                             </button>

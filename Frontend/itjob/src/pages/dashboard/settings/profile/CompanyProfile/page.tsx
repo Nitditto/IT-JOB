@@ -120,8 +120,8 @@ export default function CompanyManageProfilePage() {
     <>
       <div className="py-[60px]">
         <div className="container">
-          <div className="rounded-[8px] border border-[#DEDEDE] p-[20px]">
-            <h2 className="font-bold text-[20px] mb-[20px] text-black">
+          <div className="bg-white rounded-[8px] border border-slate-200 p-[20px]">
+            <h2 className="font-bold text-[20px] mb-[20px] text-slate-900">
               Thông tin công ty
             </h2>
             <form  
@@ -133,7 +133,7 @@ export default function CompanyManageProfilePage() {
                   type="text" required
                   value={formData.name}
                   onChange={e => setFormData({...formData, name: e.target.value})}
-                  className="w-full h-[46px] border border-[#DEDEDE] rounded-[4px] px-[20px]"
+                  className="w-full h-[46px] border border-slate-200 rounded-[4px] px-[20px]"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -158,7 +158,7 @@ export default function CompanyManageProfilePage() {
                   type="email" 
                   value={formData.email}
                   readOnly
-                  className="w-full h-[46px] border border-[#DEDEDE] rounded-[4px] px-[20px] bg-gray-100 text-gray-500 cursor-not-allowed"
+                  className="w-full h-[46px] border border-slate-200 rounded-[4px] px-[20px] bg-gray-100 text-gray-500 cursor-not-allowed"
                 />
               </div>
               <div>
@@ -167,7 +167,7 @@ export default function CompanyManageProfilePage() {
                   type="text" 
                   value={formData.phone}
                   onChange={e => setFormData({...formData, phone: e.target.value})}
-                  className="w-full h-[46px] border border-[#DEDEDE] rounded-[4px] px-[20px]"
+                  className="w-full h-[46px] border border-slate-200 rounded-[4px] px-[20px]"
                 />
               </div>
 
@@ -176,7 +176,7 @@ export default function CompanyManageProfilePage() {
                  <select 
                     value={formData.location}
                     onChange={e => setFormData({...formData, location: e.target.value})}
-                    className="w-full h-[46px] border border-[#DEDEDE] rounded-[4px] px-[20px]"
+                    className="w-full h-[46px] border border-slate-200 rounded-[4px] px-[20px]"
                  >
                     <option value="">Chọn thành phố</option>
                     {locations.map(loc => (
@@ -192,7 +192,7 @@ export default function CompanyManageProfilePage() {
                   type="text" 
                   value={formData.address}
                   onChange={e => setFormData({...formData, address: e.target.value})}
-                  className="w-full h-[46px] border border-[#DEDEDE] rounded-[4px] px-[20px]"
+                  className="w-full h-[46px] border border-slate-200 rounded-[4px] px-[20px]"
                 />
               </div>
 
@@ -202,7 +202,7 @@ export default function CompanyManageProfilePage() {
                  <select 
                     value={formData.model}
                     onChange={e => setFormData({...formData, model: e.target.value})}
-                    className="w-full h-[46px] border border-[#DEDEDE] rounded-[4px] px-[20px]"
+                    className="w-full h-[46px] border border-slate-200 rounded-[4px] px-[20px]"
                  >
                     <option value="">Chọn mô hình</option>
                     {/* Chỉnh lại value khớp với Enum CompanyModel.java của bạn */}
@@ -217,7 +217,7 @@ export default function CompanyManageProfilePage() {
                  <select 
                     value={formData.scale}
                     onChange={e => setFormData({...formData, scale: e.target.value})}
-                    className="w-full h-[46px] border border-[#DEDEDE] rounded-[4px] px-[20px]"
+                    className="w-full h-[46px] border border-slate-200 rounded-[4px] px-[20px]"
                  >
                     <option value="">Chọn quy mô</option>
                     {/* Chỉnh lại value khớp với Enum CompanyScale.java của bạn */}
@@ -233,7 +233,7 @@ export default function CompanyManageProfilePage() {
                     <select 
                         value={formData.startWork}
                         onChange={e => setFormData({...formData, startWork: parseInt(e.target.value)})}
-                        className="w-full h-[46px] border border-[#DEDEDE] rounded-[4px] px-[20px]"
+                        className="w-full h-[46px] border border-slate-200 rounded-[4px] px-[20px]"
                     >
                         {DAYS_OF_WEEK.map(day => (
                             <option key={day.value} value={day.value}>{day.label}</option>
@@ -245,7 +245,7 @@ export default function CompanyManageProfilePage() {
                     <select 
                         value={formData.endWork}
                         onChange={e => setFormData({...formData, endWork: parseInt(e.target.value)})}
-                        className="w-full h-[46px] border border-[#DEDEDE] rounded-[4px] px-[20px]"
+                        className="w-full h-[46px] border border-slate-200 rounded-[4px] px-[20px]"
                     >
                          {DAYS_OF_WEEK.map(day => (
                             <option key={day.value} value={day.value}>{day.label}</option>
@@ -260,7 +260,7 @@ export default function CompanyManageProfilePage() {
                  <select 
                     value={formData.hasOvertime ? "true" : "false"}
                     onChange={e => setFormData({...formData, hasOvertime: e.target.value === "true"})}
-                    className="w-full h-[46px] border border-[#DEDEDE] rounded-[4px] px-[20px]"
+                    className="w-full h-[46px] border border-slate-200 rounded-[4px] px-[20px]"
                  >
                     <option value="false">Không có OT</option>
                     <option value="true">Có OT</option>
@@ -272,7 +272,7 @@ export default function CompanyManageProfilePage() {
                 <textarea 
                   value={formData.description}
                   onChange={e => setFormData({...formData, description: e.target.value})}
-                  className="w-full h-[200px] border border-[#DEDEDE] rounded-[4px] px-[20px] py-[10px]"
+                  className="w-full h-[200px] border border-slate-200 rounded-[4px] px-[20px] py-[10px]"
                 />
               </div>
 
@@ -280,7 +280,7 @@ export default function CompanyManageProfilePage() {
                 <button 
                     type="submit" 
                     disabled={isLoading}
-                    className="px-[20px] h-[48px] bg-[#0088FF] hover:bg-[#0077EE] rounded-[4px] font-bold text-[16px] text-white transition-colors disabled:bg-gray-400"
+                    className="px-[20px] h-[48px] bg-indigo-600 hover:bg-indigo-700 rounded-[4px] font-bold text-[16px] text-white transition-colors disabled:bg-gray-400"
                 >
                   {isLoading ? "Đang cập nhật..." : "Cập nhật thông tin"}
                 </button>

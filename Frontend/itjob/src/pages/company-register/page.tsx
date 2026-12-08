@@ -49,10 +49,9 @@ export default function CompanyRegisterPage() {
             >
                 <div className="bg-white dark:bg-slate-900 rounded-xl shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-200/80 dark:border-slate-800 overflow-hidden">
                     {/* Header */}
-                    <div className="px-8 pt-8 pb-6 text-center"
-                        style={{ background: '#f1f5f9' }}
+                    <div className="px-8 pt-8 pb-6 text-center bg-gradient-to-b from-indigo-50 to-white dark:from-slate-800 dark:to-slate-900"
                     >
-                        <div className="w-14 h-14 rounded-xl bg-slate-900 dark:bg-slate-700 flex items-center justify-center mx-auto mb-4">
+                        <div className="w-14 h-14 rounded-2xl bg-indigo-600 shadow-md flex items-center justify-center mx-auto mb-4">
                             <Building2 size={26} className="text-white" />
                         </div>
                         <h1 className="text-xl font-bold text-slate-900 dark:text-white">Đăng ký Nhà Tuyển Dụng</h1>

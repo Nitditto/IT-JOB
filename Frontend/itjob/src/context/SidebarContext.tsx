@@ -1,10 +1,8 @@
 // src/context/SidebarContext.tsx
-import { createContext, useContext, type ReactNode } from "react"
+import { createContext, useContext } from "react"
 
 export interface SidebarContextType {
   expanded: boolean
-  activeItem: string
-  setActiveItem: (text: string) => void
 }
 
 export const SidebarContext = createContext<SidebarContextType | undefined>(undefined)

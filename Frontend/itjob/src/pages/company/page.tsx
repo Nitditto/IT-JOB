@@ -61,7 +61,7 @@ export default function CompanyDetailPage() {
           {/* Card Thông tin chung */}
           <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden mb-6">
             {/* Header Cover - Có thể thêm ảnh bìa nếu muốn, hiện tại để dải màu */}
-            <div className="h-24 bg-slate-900"></div>
+            <div className="h-24 bg-indigo-700"></div>
             
             <div className="px-8 pb-8">
               <div className="flex flex-col md:flex-row gap-6 items-start -mt-12">
@@ -139,7 +139,7 @@ export default function CompanyDetailPage() {
 
           {/* Viec lam */}
           <div className="mt-[30px]">
-            <h2 className="font-bold text-[28px] text-[#121212] mb-[20px]">
+            <h2 className="font-bold text-[28px] text-slate-900 mb-[20px]">
             Công ty có {jobList.length} việc làm
             </h2>
             

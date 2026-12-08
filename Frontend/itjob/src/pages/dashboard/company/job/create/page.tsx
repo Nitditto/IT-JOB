@@ -178,19 +178,19 @@ export default function CompanyManageJobCreatePage() {
   }
   return (
     <>
-      <div className="border border-[#DEDEDE] rounded-[8px] p-[20px]">
+      <div className="bg-white border border-slate-200 rounded-[8px] p-[20px]">
         <div className="flex flex-wrap gap-[20px] items-center justify-between mb-[20px]">
-          <h1 className="sm:w-auto w-[100%] font-[700] text-[20px] text-black">
+          <h1 className="sm:w-auto w-[100%] font-[700] text-[20px] text-slate-900">
             Thêm mới công việc
           </h1>
-          <Link to={"../company/job"} className="font-[400] text-[14px] text-[#0088FF] underline">
+          <Link to={"../company/job"} className="font-[400] text-[14px] text-indigo-600 underline">
             Quay lại danh sách
           </Link>
         </div>
 
         <form onSubmit={formSubmission} action="" className="grid sm:grid-cols-2 grid-cols-1 gap-x-[20px] gap-y-[15px]">
           <div className="sm:col-span-2">
-            <label htmlFor="title" aria-required className="block font-[500] text-[14px] text-black mb-[5px] required">
+            <label htmlFor="title" aria-required className="block font-[500] text-[14px] text-slate-900 mb-[5px] required">
               Tên công việc
             </label>
             <input
@@ -199,12 +199,12 @@ export default function CompanyManageJobCreatePage() {
               onChange={handleFieldChange(dispatch)}
               value={data.name}
               id="title"
-              className="w-[100%] h-[46px] border border-[#DEDEDE] rounded-[4px] py-[14px] px-[20px] font-[500] text-[14px] text-black"
+              className="w-[100%] h-[46px] border border-slate-200 rounded-[4px] py-[14px] px-[20px] font-[500] text-[14px] text-slate-900"
             />
             {error.name && <div className="text-red-400">{error.name}</div>}
           </div>
           <div className="">
-            <label htmlFor="salaryMin" aria-required className="required block font-[500] text-[14px] text-black mb-[5px]">
+            <label htmlFor="salaryMin" aria-required className="required block font-[500] text-[14px] text-slate-900 mb-[5px]">
               Mức lương tối thiểu ($)
             </label>
             <input
@@ -213,12 +213,12 @@ export default function CompanyManageJobCreatePage() {
               id="salaryMin"
               onChange={handleFieldChange(dispatch)}
               value={data.minSalary}
-              className="w-[100%] h-[46px] border border-[#DEDEDE] rounded-[4px] py-[14px] px-[20px] font-[500] text-[14px] text-black"
+              className="w-[100%] h-[46px] border border-slate-200 rounded-[4px] py-[14px] px-[20px] font-[500] text-[14px] text-slate-900"
             />
             {error.minSalary && <div className="text-red-400">{error.minSalary}</div>}
           </div>
           <div className="">
-            <label htmlFor="salaryMax" aria-required className="required block font-[500] text-[14px] text-black mb-[5px]">
+            <label htmlFor="salaryMax" aria-required className="required block font-[500] text-[14px] text-slate-900 mb-[5px]">
               Mức lương tối đa ($)
             </label>
             <input
@@ -226,12 +226,12 @@ export default function CompanyManageJobCreatePage() {
               name="maxSalary"
               onChange={handleFieldChange(dispatch)}
               value={data.maxSalary}
-              className="w-[100%] h-[46px] border border-[#DEDEDE] rounded-[4px] py-[14px] px-[20px] font-[500] text-[14px] text-black"
+              className="w-[100%] h-[46px] border border-slate-200 rounded-[4px] py-[14px] px-[20px] font-[500] text-[14px] text-slate-900"
             />
             {error.maxSalary && <div className="text-red-400">{error.maxSalary}</div>}
           </div>
           <div className="">
-            <label htmlFor="position" aria-required className="block font-[500] text-[14px] text-black mb-[5px] required">
+            <label htmlFor="position" aria-required className="block font-[500] text-[14px] text-slate-900 mb-[5px] required">
               Cấp bậc
             </label>
             <select
@@ -239,7 +239,7 @@ export default function CompanyManageJobCreatePage() {
               id="position"
               onChange={handleFieldChange(dispatch)}
               value={data.position}
-              className="w-[100%] h-[46px] border border-[#DEDEDE] rounded-[4px] py-[14px] px-[20px] font-[500] text-[14px] text-black"
+              className="w-[100%] h-[46px] border border-slate-200 rounded-[4px] py-[14px] px-[20px] font-[500] text-[14px] text-slate-900"
             >
               <option value=""></option>
               <option value="intern">Intern</option>
@@ -252,7 +252,7 @@ export default function CompanyManageJobCreatePage() {
             {error.position && <div className="text-red-400">{error.position}</div>}
           </div>
           <div className="">
-            <label htmlFor="workingForm" aria-required className="block font-[500] text-[14px] text-black mb-[5px] required">
+            <label htmlFor="workingForm" aria-required className="block font-[500] text-[14px] text-slate-900 mb-[5px] required">
               Hình thức làm việc
             </label>
             <select
@@ -260,7 +260,7 @@ export default function CompanyManageJobCreatePage() {
               onChange={handleFieldChange(dispatch)}
               value={data.workstyle}
               id="workingForm"
-              className="w-[100%] h-[46px] border border-[#DEDEDE] rounded-[4px] py-[14px] px-[20px] font-[500] text-[14px] text-black"
+              className="w-[100%] h-[46px] border border-slate-200 rounded-[4px] py-[14px] px-[20px] font-[500] text-[14px] text-slate-900"
             >
               <option value=""></option>
               <option value="onsite">Tại văn phòng</option>
@@ -270,7 +270,7 @@ export default function CompanyManageJobCreatePage() {
             {error.workstyle && <div className="text-red-400">{error.workstyle}</div>}
           </div>
           <div className="">
-            <label htmlFor="address" aria-required className=" required block font-[500] text-[14px] text-black mb-[5px]">
+            <label htmlFor="address" aria-required className=" required block font-[500] text-[14px] text-slate-900 mb-[5px]">
               Địa chỉ công ty
             </label>
             <input
@@ -279,12 +279,12 @@ export default function CompanyManageJobCreatePage() {
               onChange={handleFieldChange(dispatch)}
               value={data.address}
               id="address"
-              className="w-[100%] h-[46px] border border-[#DEDEDE] rounded-[4px] py-[14px] px-[20px] font-[500] text-[14px] text-black"
+              className="w-[100%] h-[46px] border border-slate-200 rounded-[4px] py-[14px] px-[20px] font-[500] text-[14px] text-slate-900"
             />
             {error.address && <div className="text-red-400">{error.address}</div>}
           </div>
           <div className="">
-            <label htmlFor="location" aria-required className="block font-[500] text-[14px] text-black mb-[5px] required">
+            <label htmlFor="location" aria-required className="block font-[500] text-[14px] text-slate-900 mb-[5px] required">
               Khu vực
             </label>
             <select
@@ -292,7 +292,7 @@ export default function CompanyManageJobCreatePage() {
               onChange={handleFieldChange(dispatch)}
               value={data.location}
               id="location"
-              className="w-[100%] h-[46px] border border-[#DEDEDE] rounded-[4px] py-[14px] px-[20px] font-[500] text-[14px] text-black"
+              className="w-[100%] h-[46px] border border-slate-200 rounded-[4px] py-[14px] px-[20px] font-[500] text-[14px] text-slate-900"
             >
               <option value=""></option>
               {
@@ -304,7 +304,7 @@ export default function CompanyManageJobCreatePage() {
             {error.location && <div className="text-red-400">{error.location}</div>}
           </div>
           <div className="">
-            <label htmlFor="technologies" className="block font-medium text-[14px] text-black mb-[5px]">
+            <label htmlFor="technologies" className="block font-medium text-[14px] text-slate-900 mb-[5px]">
               Các công nghệ 
             </label>
             <TagSelect 
@@ -318,7 +318,7 @@ export default function CompanyManageJobCreatePage() {
             />
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="images" aria-required className="block font-medium text-[14px] text-black mb-[5px] required">
+            <label htmlFor="images" aria-required className="block font-medium text-[14px] text-slate-900 mb-[5px] required">
               Danh sách ảnh
             </label>
             <div className="mb-4">
@@ -326,7 +326,7 @@ export default function CompanyManageJobCreatePage() {
               <Button 
                 type="button" 
                 onClick={() => openFilePicker()}
-                className="h-[46px] rounded-[4px] border border-[#DEDEDE] px-[20px] text-[14px] font-[500] text-black bg-white hover:bg-gray-50 cursor-pointer"
+                className="h-[46px] rounded-[4px] border border-slate-200 px-[20px] text-[14px] font-[500] text-slate-900 bg-white hover:bg-gray-50 cursor-pointer"
               >
                 {loading ? "Đang tải..." : "Chọn ảnh"}
               </Button>
@@ -356,7 +356,7 @@ export default function CompanyManageJobCreatePage() {
             {error.images && <div className="text-red-400">{error.images}</div>}
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="description" className="block font-[500] text-[14px] text-black mb-[5px]">
+            <label htmlFor="description" className="block font-[500] text-[14px] text-slate-900 mb-[5px]">
               Mô tả chi tiết
             </label>
             <textarea
@@ -364,11 +364,11 @@ export default function CompanyManageJobCreatePage() {
               id="description"
               onChange={handleFieldChange(dispatch)}
               value={data.description}
-              className="w-[100%] h-[350px] border border-[#DEDEDE] rounded-[4px] py-[14px] px-[20px] font-[500] text-[14px] text-black"
+              className="w-[100%] h-[350px] border border-slate-200 rounded-[4px] py-[14px] px-[20px] font-[500] text-[14px] text-slate-900"
             ></textarea>
           </div>
           <div className="sm:col-span-2">
-            <button disabled={isLoading} type="submit" className="bg-[#0088FF] disabled:bg-[#0088FF]/50 rounded-[4px] h-[48px] px-[20px] font-[700] text-[16px] text-white">
+            <button disabled={isLoading} type="submit" className="bg-indigo-600 disabled:bg-indigo-600/50 rounded-[4px] h-[48px] px-[20px] font-[700] text-[16px] text-white">
               {isLoading ? "Đang xử lý..." : "Tạo mới"}
             </button>
             <div className={status.isError ? "text-red-400" : "text-green-400"}>{status.reason}</div>

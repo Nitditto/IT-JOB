@@ -28,9 +28,9 @@ export const CardCompanyItem=({companyInfo}: {companyInfo: any})=>{
     <>
       <Link
         to={`/company/${companyInfo["id"]}`}
-        className="group relative block h-full overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
+        className="group relative block h-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-card transition-all duration-200 hover:border-indigo-200 hover:shadow-card-hover dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
       >
-        <div className="absolute top-0 left-0 w-full h-[60px] bg-slate-100 dark:bg-slate-800 rounded-t-xl" />
+        <div className="absolute top-0 left-0 w-full h-[60px] bg-indigo-100 dark:bg-slate-800 rounded-t-xl" />
         
         <div className="relative flex flex-col h-full pt-6">
           <div 

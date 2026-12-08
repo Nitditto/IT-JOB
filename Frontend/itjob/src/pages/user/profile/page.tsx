@@ -78,7 +78,7 @@ export default function UserDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
           <div className="lg:col-span-1">
-            <div className="bg-white rounded-[8px] border border-[#DEDEDE] p-6 shadow-sm sticky top-[20px]">
+            <div className="bg-white rounded-[8px] border border-slate-200 p-6 shadow-sm sticky top-[20px]">
                 <div className="flex flex-col items-center text-center">
                     {/* Avatar */}
                     <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-white shadow-md mb-4 bg-gray-100 flex items-center justify-center">
@@ -126,7 +126,7 @@ export default function UserDetailPage() {
           <div className="lg:col-span-2 space-y-6">
               
               {/* Card 1: Thông tin nghề nghiệp */}
-              <div className="bg-white rounded-[8px] border border-[#DEDEDE] p-6 shadow-sm">
+              <div className="bg-white rounded-[8px] border border-slate-200 p-6 shadow-sm">
                   <h2 className="text-xl font-bold text-gray-800 mb-4 border-b pb-2 flex items-center gap-2">
                       <User className="w-5 h-5 text-blue-600"/> Thông tin chung
                   </h2>
@@ -159,7 +159,7 @@ export default function UserDetailPage() {
               </div>
 
               {/* Card 2: Giới thiệu bản thân */}
-              <div className="bg-white rounded-[8px] border border-[#DEDEDE] p-6 shadow-sm">
+              <div className="bg-white rounded-[8px] border border-slate-200 p-6 shadow-sm">
                   <h2 className="text-xl font-bold text-gray-800 mb-4 border-b pb-2">Giới thiệu bản thân</h2>
                   <div className="text-gray-700 leading-relaxed whitespace-pre-line">
                       {userInfo.description ? (

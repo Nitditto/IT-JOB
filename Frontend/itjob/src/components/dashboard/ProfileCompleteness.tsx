@@ -28,7 +28,7 @@ export const ProfileCompleteness = () => {
     return (
         <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
             <div className="flex items-center gap-3 mb-4">
-                <div className="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-700 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-indigo-600 dark:bg-slate-700 flex items-center justify-center">
                     <User size={16} className="text-white" />
                 </div>
                 <div>
@@ -44,7 +44,7 @@ export const ProfileCompleteness = () => {
                         <circle cx="28" cy="28" r="24" fill="none" stroke="currentColor" strokeWidth="5" className="text-slate-100 dark:text-slate-800" />
                         <circle cx="28" cy="28" r="24" fill="none" stroke="url(#profileGrad)" strokeWidth="5" strokeLinecap="round"
                             strokeDasharray={`${percent * 1.508} 151`} />
-                        <defs><linearGradient id="profileGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#6366f1" /><stop offset="100%" stopColor="#8b5cf6" /></linearGradient></defs>
+                        <defs><linearGradient id="profileGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#378fe9" /><stop offset="100%" stopColor="#0a66c2" /></linearGradient></defs>
                     </svg>
                     <div className="absolute inset-0 flex items-center justify-center">
                         <span className="text-sm font-bold text-slate-900 dark:text-white">{percent}%</span>

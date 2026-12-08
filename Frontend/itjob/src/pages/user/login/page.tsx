@@ -8,15 +8,15 @@ export default function CompanyRegisterPage(){
     <>
       <div className="py-[60px]">
         <div className="container">
-          <div className="rounded-[8px] border border-[#DEDEDE] px-[20px] py-[50px] max-w-[602px] mx-auto">
-            <h1 className="font-bold text-[20px] mb-[20px] text-black text-center">
+          <div className="bg-white rounded-[8px] border border-slate-200 px-[20px] py-[50px] max-w-[602px] mx-auto">
+            <h1 className="font-bold text-[20px] mb-[20px] text-slate-900 text-center">
               Đăng nhập (Ứng viên)
             </h1>
             <form action="" className="grid grid-cols-1 gap-x-[20px] gap-y-[15px]">
               <div className="">
                 <label
                   htmlFor="email"
-                  className=" font-[500] text-black text-[14px] mb-[5px]"
+                  className=" font-[500] text-slate-900 text-[14px] mb-[5px]"
                 >
                   Email *
                 </label>
@@ -24,13 +24,13 @@ export default function CompanyRegisterPage(){
                   type="text"
                   name=""
                   id="email"
-                  className="w-full h-[46px] rounded-[4px] border border-[#DEDEDE] font-[500] text-black text-[14px] px-[20px]"
+                  className="w-full h-[46px] rounded-[4px] border border-slate-200 font-[500] text-slate-900 text-[14px] px-[20px]"
                 />
               </div>
               <div className="">
                 <label
                   htmlFor="password"
-                  className=" font-[500] text-black text-[14px] mb-[5px]"
+                  className=" font-[500] text-slate-900 text-[14px] mb-[5px]"
                 >
                   Mật khẩu *
                 </label>
@@ -38,11 +38,11 @@ export default function CompanyRegisterPage(){
                   type="password"
                   name=""
                   id="password"
-                  className="w-full h-[46px] rounded-[4px] border border-[#DEDEDE] font-[500] text-black text-[14px] px-[20px]"
+                  className="w-full h-[46px] rounded-[4px] border border-slate-200 font-[500] text-slate-900 text-[14px] px-[20px]"
                 />
               </div>
               <div className="">
-                <button className="px-[20px] w-full h-[48px] bg-[#0088FF] rounded-[4px] font-bold text-[16px] text-white cursor-pointer">
+                <button className="px-[20px] w-full h-[48px] bg-indigo-600 rounded-[4px] font-bold text-[16px] text-white cursor-pointer">
                   Đăng nhập
                 </button>
               </div>

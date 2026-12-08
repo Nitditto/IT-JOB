@@ -161,7 +161,7 @@ export default function CVUploadReviewPage() {
                         <div className="w-full lg:w-[40%] space-y-6">
                             {/* Score Card */}
                             <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm text-center relative overflow-hidden">
-                                <div className="absolute top-0 left-0 w-full h-2 bg-slate-900"></div>
+                                <div className="absolute top-0 left-0 w-full h-2 bg-indigo-600"></div>
                                 <h3 className="text-slate-500 font-medium mb-4 uppercase tracking-wider text-sm">Điểm Đánh Giá CV</h3>
                                 <div className="flex items-end justify-center gap-2 mb-2">
                                     <span className="text-6xl font-black text-indigo-600">{analysisResult.score}</span>

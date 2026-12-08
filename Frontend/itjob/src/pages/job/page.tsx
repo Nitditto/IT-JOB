@@ -29,7 +29,7 @@ const customSwiperStyles = `
     padding-bottom: 30px !important;
   }
   .swiper-pagination-bullet-active {
-    background-color: #4f46e5 !important;
+    background-color: #0a66c2 !important;
   }
 `;
 
@@ -143,7 +143,7 @@ export default function JobDetailPage() {
         </Link>
     ) : user?.role == "ROLE_COMPANY" ? (
         <Link to={`/dashboard/company/job/${id}/view`}
-            className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-all active:scale-[0.98]">
+            className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition-all active:scale-[0.98]">
             Xem CV đã nộp <ArrowRight size={16} />
         </Link>
     ) : (
@@ -163,7 +163,7 @@ export default function JobDetailPage() {
             )}
             <div className="bg-slate-50 dark:bg-slate-950 min-h-screen pb-16">
                 {/* Job Header */}
-                <div className="bg-slate-900 dark:bg-slate-950 py-10">
+                <div className="border-b border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
                     <div className="container">
                         <motion.div
                             initial={{ opacity: 0, y: 16 }}
@@ -171,9 +171,9 @@ export default function JobDetailPage() {
                             transition={{ duration: 0.4 }}
                             className="max-w-4xl"
                         >
-                            <h1 className="text-2xl md:text-3xl font-bold text-white mb-2 leading-tight">{infoJob.name}</h1>
-                            <p className="text-indigo-200 text-base mb-4">{infoCompany.name}</p>
-                            <div className="inline-flex items-center gap-1.5 bg-white/15 text-white font-bold px-4 py-2 rounded-xl text-base">
+                            <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-2 leading-tight">{infoJob.name}</h1>
+                            <p className="text-indigo-600 font-medium text-base mb-4">{infoCompany.name}</p>
+                            <div className="inline-flex items-center gap-1.5 bg-indigo-50 text-indigo-700 font-bold px-4 py-2 rounded-xl text-base">
                                 <DollarSign size={16} />
                                 {(infoJob as any).salaryNegotiable || infoJob.minSalary == null || infoJob.maxSalary == null
                                     ? "Thương lượng"
@@ -184,7 +184,7 @@ export default function JobDetailPage() {
                 </div>
 
                 {/* Content */}
-                <div className="container -mt-4">
+                <div className="container mt-6">
                     <div className="flex flex-wrap gap-6">
                         {/* Left Column */}
                         <div className="w-full lg:w-[65%] space-y-5">
@@ -321,7 +321,7 @@ export default function JobDetailPage() {
                                     className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm"
                                 >
                                     <div className="flex items-center gap-2 mb-4">
-                                        <div className="w-8 h-8 rounded-lg bg-slate-900 dark:bg-slate-700 flex items-center justify-center">
+                                        <div className="w-8 h-8 rounded-lg bg-indigo-600 dark:bg-slate-700 flex items-center justify-center">
                                             <Target size={16} className="text-white" />
                                         </div>
                                         <h3 className="font-bold text-base text-slate-900 dark:text-white">Đánh giá mức độ phù hợp</h3>
@@ -336,7 +336,7 @@ export default function JobDetailPage() {
                                                         <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" strokeWidth="6" className="text-slate-100 dark:text-slate-800" />
                                                         <circle cx="32" cy="32" r="28" fill="none" stroke="url(#matchGradient)" strokeWidth="6" strokeLinecap="round"
                                                             strokeDasharray={`${matchResult.score * 1.76} 176`} />
-                                                        <defs><linearGradient id="matchGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#6366f1" /><stop offset="100%" stopColor="#8b5cf6" /></linearGradient></defs>
+                                                        <defs><linearGradient id="matchGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#378fe9" /><stop offset="100%" stopColor="#0a66c2" /></linearGradient></defs>
                                                     </svg>
                                                     <div className="absolute inset-0 flex items-center justify-center">
                                                         <span className="text-base font-bold text-slate-900 dark:text-white">{matchResult.score}%</span>

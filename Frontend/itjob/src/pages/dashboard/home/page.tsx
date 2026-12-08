@@ -88,14 +88,14 @@ export default function DashboardHomePage() {
 
     const quickActions = isUser ? [
         { icon: <Search size={18} />, label: "Tìm việc IT", to: "/search", color: "bg-indigo-600 hover:bg-indigo-700" },
-        { icon: <PlusCircle size={18} />, label: "Tạo CV mới", to: "/cv/templates", color: "bg-slate-900 hover:bg-slate-800" },
+        { icon: <PlusCircle size={18} />, label: "Tạo CV mới", to: "/cv/templates", color: "bg-indigo-600 hover:bg-indigo-700" },
         { icon: <Star size={18} />, label: "Đánh giá CV bằng AI", to: "/cv/upload-review", color: "bg-emerald-600 hover:bg-emerald-700" },
     ] : isCompany ? [
         { icon: <PlusCircle size={18} />, label: "Đăng tin tuyển dụng", to: "/dashboard/company/job/create", color: "bg-indigo-600 hover:bg-indigo-700" },
-        { icon: <BarChart3 size={18} />, label: "Quản lý công việc", to: "/dashboard/company/job", color: "bg-slate-900 hover:bg-slate-800" },
+        { icon: <BarChart3 size={18} />, label: "Quản lý công việc", to: "/dashboard/company/job", color: "bg-indigo-600 hover:bg-indigo-700" },
     ] : [
         { icon: <Users size={18} />, label: "Quản lý tài khoản", to: "/dashboard/admin/register", color: "bg-indigo-600 hover:bg-indigo-700" },
-        { icon: <BarChart3 size={18} />, label: "Quản lý công việc", to: "/dashboard/company/job", color: "bg-slate-900 hover:bg-slate-800" },
+        { icon: <BarChart3 size={18} />, label: "Quản lý công việc", to: "/dashboard/company/job", color: "bg-indigo-600 hover:bg-indigo-700" },
     ];
 
     return (
@@ -107,13 +107,13 @@ export default function DashboardHomePage() {
                 animate="show"
             >
                 {/* Welcome Header */}
-                <motion.div variants={itemVariants} className="relative overflow-hidden rounded-xl p-6 md:p-8 bg-slate-900 dark:bg-slate-900 border border-slate-800"                >
+                <motion.div variants={itemVariants} className="relative overflow-hidden rounded-xl p-6 md:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"                >
                     <div className="relative z-10">
-                        <p className="text-indigo-200 text-sm font-medium mb-1">{dateStr}</p>
-                        <h1 className="text-2xl md:text-3xl font-bold text-white mb-2">
-                            {greeting}, <span className="text-white">{user?.name || "bạn"}</span> 👋
+                        <p className="text-indigo-600 text-sm font-medium mb-1">{dateStr}</p>
+                        <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-2">
+                            {greeting}, <span className="text-indigo-600">{user?.name || "bạn"}</span> 👋
                         </h1>
-                        <p className="text-indigo-200 text-sm md:text-base max-w-xl">
+                        <p className="text-slate-600 dark:text-slate-300 text-sm md:text-base max-w-xl">
                             {isUser && "Khám phá cơ hội nghề nghiệp IT phù hợp nhất với bạn hôm nay."}
                             {isCompany && "Quản lý tin tuyển dụng và tìm kiếm ứng viên tài năng."}
                             {isAdmin && "Tổng quan hoạt động nền tảng IT.JOB."}

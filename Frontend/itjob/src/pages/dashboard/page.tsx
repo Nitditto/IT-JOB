@@ -1,39 +1,40 @@
 import { Navigate, Outlet } from 'react-router'
 import { useEffect } from 'react'
 import {
-    LifeBuoy,
     Boxes,
-    Package,
-    UserCircle,
-    LayoutDashboard,
+    Briefcase,
+    Search,
+    PlusCircle,
     Settings,
-    BarChart3,
     LogOut,
     Home,
     Heart,
     BellRing,
     Building2,
+    FileText,
+    UserPlus,
 } from 'lucide-react'
-import Sidebar from '../../components/side_bar/Sidebar'
+import Sidebar, { SidebarGroup } from '../../components/side_bar/Sidebar'
 import { SidebarItem } from '../../components/side_bar/SidebarItem'
 import { useAuth } from '../../context/AuthContext'
 
 export default function DashboardLayout() {
     // Gọi hook để lấy trạng thái xác thực và thông tin user
-    const { isAuthenticated, isLoading, user } = useAuth()
+    const { isAuthenticated, isLoading, user, logout } = useAuth()
+    const handleLogout = async () => {
+        localStorage.removeItem('token')
+        await logout()
+    }
     useEffect(() => {
         document.title = 'Quản lý công việc'
     }, [isAuthenticated])
-    const logo = {
-        logo_sidebar: '/assets/images/logo_sidebar.svg',
-    }
     if (isLoading) {
         return (
             <div className="flex h-screen items-center justify-center">
                 <div role="status">
                     <svg
                         aria-hidden="true"
-                        className="h-8 w-8 animate-spin fill-blue-600 text-gray-200 dark:text-gray-600"
+                        className="h-8 w-8 animate-spin fill-indigo-600 text-slate-200 dark:text-gray-600"
                         viewBox="0 0 100 101"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
@@ -56,75 +57,41 @@ export default function DashboardLayout() {
     const isAdmin = role === 'ROLE_ADMIN'
     const isCompany = role === 'ROLE_COMPANY'
     const isUser = role === 'ROLE_USER'
+    const sidebarAction = isCompany
+        ? { to: '/dashboard/company/job/create', label: 'Đăng tin mới', icon: <PlusCircle size={18} /> }
+        : isUser
+          ? { to: '/search', label: 'Tìm việc mới', icon: <Search size={18} /> }
+          : undefined
     return isAuthenticated ? (
         <>
-            <div className="flex h-screen w-full overflow-hidden bg-slate-50">
-                <Sidebar>
-                    <SidebarItem
-                        icon={<Home size={20} />}
-                        text="Tổng quan"
-                        to="/dashboard/home"
-                    />
-                    {(isAdmin || isCompany) && (
-                        <SidebarItem
-                            icon={<BarChart3 size={20} />}
-                            text="Quản lý công việc"
-                            to="/dashboard/company/job"
-                        />
-                    )}
+            <div className="flex h-[calc(100vh-4rem)] w-full overflow-hidden bg-background">
+                <Sidebar action={sidebarAction}>
+                    <SidebarGroup title="Chung">
+                        <SidebarItem icon={<Home size={20} />} text="Tổng quan" to="/dashboard/home" end />
+                    </SidebarGroup>
                     {isUser && (
-                        <>
-                            <SidebarItem
-                                icon={<UserCircle size={20} />}
-                                text="Xem CV đã nộp"
-                                to="/dashboard/cv"
-                            />
-                            <SidebarItem
-                                icon={<Heart size={20} />}
-                                text="Việc đã lưu"
-                                to="/dashboard/saved-jobs"
-                            />
-                            <SidebarItem
-                                icon={<Building2 size={20} />}
-                                text="Công ty theo dõi"
-                                to="/dashboard/following-companies"
-                            />
-                            <SidebarItem
-                                icon={<BellRing size={20} />}
-                                text="Thông báo việc làm"
-                                to="/dashboard/job-alerts"
-                            />
-                        </>
+                        <SidebarGroup title="Tìm việc">
+                            <SidebarItem icon={<FileText size={20} />} text="CV đã nộp" to="/dashboard/cv" />
+                            <SidebarItem icon={<Heart size={20} />} text="Việc đã lưu" to="/dashboard/saved-jobs" />
+                            <SidebarItem icon={<Building2 size={20} />} text="Công ty theo dõi" to="/dashboard/following-companies" />
+                            <SidebarItem icon={<BellRing size={20} />} text="Thông báo việc làm" to="/dashboard/job-alerts" />
+                        </SidebarGroup>
+                    )}
+                    {isCompany && (
+                        <SidebarGroup title="Tuyển dụng">
+                            <SidebarItem icon={<Briefcase size={20} />} text="Tin tuyển dụng" to="/dashboard/company/job" />
+                        </SidebarGroup>
                     )}
                     {isAdmin && (
-                        <>
-                            <SidebarItem
-                                icon={<Boxes size={20} />}
-                                text="Chi tiết công ty"
-                                to="/dashboard/admin/companies"
-                            />
-                            <SidebarItem
-                                icon={<Package size={20} />}
-                                text="Đăng ký công ty"
-                                to="/dashboard/admin/register"
-                            />
-                        </>
+                        <SidebarGroup title="Quản trị">
+                            <SidebarItem icon={<Boxes size={20} />} text="Danh sách công ty" to="/dashboard/admin/companies" />
+                            <SidebarItem icon={<UserPlus size={20} />} text="Cấp tài khoản công ty" to="/dashboard/admin/register" />
+                        </SidebarGroup>
                     )}
-                    <hr className="my-3 border-slate-200" />
-
-                    <SidebarItem
-                        icon={<Settings size={20} />}
-                        text="Cài đặt chung"
-                        to="/dashboard/setting"
-                    />
-                    <SidebarItem icon={<LifeBuoy size={20} />} text="Help" />
-                    <SidebarItem
-                        icon={<LogOut size={20} />}
-                        text="Đăng xuất"
-                        style={{
-                            color: 'red',
-                        }}
-                    />
+                    <SidebarGroup title="Tài khoản">
+                        <SidebarItem icon={<Settings size={20} />} text="Cài đặt" to="/dashboard/setting" alsoMatch="/dashboard/settings" />
+                        <SidebarItem icon={<LogOut size={20} />} text="Đăng xuất" onClick={handleLogout} danger />
+                    </SidebarGroup>
                 </Sidebar>
 
                 {/* Main Content Area - Scolls Independently */}
@@ -134,6 +101,6 @@ export default function DashboardLayout() {
             </div>
         </>
     ) : (
-        <Navigate to="/" replace />
+        <Navigate to="/login" replace />
     )
 }

@@ -54,10 +54,12 @@ export const Section1 = () => {
 
   return (
     <>
-      <div className="relative overflow-hidden py-[80px] lg:py-[120px] bg-slate-900 dark:bg-slate-950">
+      <div className="relative overflow-hidden border-b border-slate-200 bg-white py-[64px] lg:py-[96px] dark:border-slate-800 dark:bg-slate-950">
         
         {/* Abstract background blobs */}
-        <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -top-48 left-1/2 h-[420px] w-[900px] -translate-x-1/2 rounded-full bg-indigo-100/70 blur-[110px] dark:bg-indigo-900/20" />
+          <div className="absolute -bottom-40 -right-20 h-[300px] w-[460px] rounded-full bg-sky-100/70 blur-[110px] dark:bg-sky-900/10" />
         </div>
 
         <motion.div 
@@ -68,12 +70,12 @@ export const Section1 = () => {
         >
           <motion.h1 
             variants={itemVariants}
-            className="font-extrabold text-[32px] md:text-[44px] lg:text-[54px] text-white mb-[40px] text-center max-w-4xl mx-auto leading-tight md:tracking-tight hover:scale-[1.01] transition-transform duration-500"
+            className="font-extrabold text-[32px] md:text-[44px] lg:text-[54px] text-slate-900 dark:text-white mb-[40px] text-center max-w-4xl mx-auto leading-tight md:tracking-tight"
           >
-            Tìm kiếm công việc IT <span className="text-white">mơ ước</span> của bạn.
-            <div className="text-[18px] md:text-[22px] font-medium text-indigo-200 mt-4 max-w-2xl mx-auto">
-              Hơn <span className="text-white font-bold">{jobCount.toLocaleString()}</span> cơ hội nghề nghiệp từ các công ty hàng đầu.
-            </div>
+            Tìm kiếm công việc IT <span className="text-indigo-600 dark:text-indigo-400">mơ ước</span> của bạn.
+            <span className="block text-[18px] md:text-[22px] font-medium text-slate-600 dark:text-slate-300 mt-4 max-w-2xl mx-auto">
+              Hơn <span className="text-slate-900 dark:text-white font-bold">{jobCount.toLocaleString()}</span> cơ hội nghề nghiệp từ các công ty hàng đầu.
+            </span>
           </motion.h1>
           
           <motion.div variants={itemVariants} className="max-w-5xl mx-auto mb-10 w-full px-4 md:px-0">
@@ -88,7 +90,7 @@ export const Section1 = () => {
             variants={itemVariants}
             className="flex items-center justify-center gap-x-4 flex-wrap gap-y-[15px] max-w-3xl mx-auto"
           >
-            <div className="font-medium text-[16px] text-white/80">
+            <div className="font-medium text-[16px] text-slate-500 dark:text-slate-400">
               Mọi người đang tìm kiếm:
             </div>
             <div className="flex gap-3 flex-wrap justify-center">
@@ -96,7 +98,7 @@ export const Section1 = () => {
                 <Link
                   key={index}
                   to={`/search?tags=${value.tag}`}
-                  className="bg-white/10 hover:bg-white/20 border border-white/10 transition-all duration-300 rounded-[20px] px-[20px] py-1.5 font-medium text-[15px] text-white"
+                  className="bg-white hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-700 border border-slate-300 transition-all duration-200 rounded-full px-[20px] py-1.5 font-medium text-[15px] text-slate-700 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-200"
                 >
                   {value.tag}
                 </Link>

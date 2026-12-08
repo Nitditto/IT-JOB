@@ -100,7 +100,7 @@ export const MarketCompanies = () => {
                                     className="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 transition-all duration-300 hover:border-indigo-200 dark:hover:border-indigo-800 h-full"
                                 >
                                     <div className="flex items-start gap-3 mb-3">
-                                        <div className="w-10 h-10 rounded-xl bg-slate-900 dark:bg-slate-700 flex items-center justify-center flex-shrink-0 text-white font-bold text-sm">
+                                        <div className="w-10 h-10 rounded-xl bg-indigo-600 dark:bg-slate-700 flex items-center justify-center flex-shrink-0 text-white font-bold text-sm">
                                             {company.name.charAt(0)}
                                         </div>
                                         <div className="flex-1 min-w-0">

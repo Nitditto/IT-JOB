@@ -43,7 +43,7 @@ export const DeveloperToolkit = () => (
       <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
         {TOOLKIT_ITEMS.map(({ icon: Icon, title, description, to, action }) => (
           <div key={title} className="flex flex-col rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-slate-900 text-white dark:bg-slate-700">
+            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-600 text-white dark:bg-slate-700">
               <Icon size={20} />
             </div>
             <h3 className="font-semibold text-slate-900 dark:text-white">{title}</h3>

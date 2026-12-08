@@ -269,7 +269,7 @@ const SearchBar = ({
       }}
       className="flex flex-col gap-y-[12px] mb-[30px] w-full max-w-5xl mx-auto"
     >
-      <div className="flex flex-col md:flex-row bg-white dark:bg-slate-800 rounded-[30px] p-2 shadow-lg border border-black/5 dark:border-white/10 relative z-20">
+      <div className="flex flex-col md:flex-row bg-white dark:bg-slate-800 rounded-[30px] p-2 shadow-card border border-slate-300 dark:border-white/10 relative z-20">
 
         {/* Location Dropdown */}
         <div className="flex items-center sm:w-auto md:w-[260px] md:border-r border-slate-200 dark:border-slate-700 px-3 py-2 md:py-0">
@@ -328,7 +328,7 @@ const SearchBar = ({
       {/* Gợi ý từ khoá */}
       {suggestions.length > 0 && (
         <div className="flex items-center gap-2 flex-wrap px-2">
-          <div className="flex items-center gap-1 text-xs font-medium text-indigo-300">
+          <div className="flex items-center gap-1 text-xs font-medium text-indigo-600">
             <Sparkles size={12} />
             Gợi ý:
           </div>
@@ -337,7 +337,7 @@ const SearchBar = ({
               key={i}
               type="button"
               onClick={() => { setQuery(s); setSuggestions([]); navigateToSearch(); }}
-              className="text-xs px-3 py-1 rounded-full bg-white/10 text-white font-medium hover:bg-white/20 transition-colors cursor-pointer border border-white/10"
+              className="text-xs px-3 py-1 rounded-full bg-white text-slate-700 font-medium hover:bg-indigo-50 hover:text-indigo-700 transition-colors cursor-pointer border border-slate-300"
             >
               {s}
             </button>

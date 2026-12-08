@@ -11,7 +11,7 @@ export const CardJobItem = ({ jobInfo }: { jobInfo: any }) => {
   return (
     <Link
       to={`/job/${jobInfo.id}`}
-      className="group relative block overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
+      className="group relative block overflow-hidden rounded-xl border border-slate-200 bg-white shadow-card transition-all duration-200 hover:border-indigo-200 hover:shadow-card-hover dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
     >
       <BookmarkButton saved={saved} disabled={mutating} onClick={toggleBookmark} className="absolute right-4 top-4 z-10" />
       {message && (

@@ -43,7 +43,7 @@ export default function CompanyListPage() {
               <Link
                 key={index}
                 to={"#"}
-                className="rounded-[8px] border-[1px] border-[#DEDEDE] relative"
+                className="bg-white rounded-[8px] border-[1px] border-slate-200 relative"
                 style={{
                   background:
                     "#F8FAFC",
@@ -67,15 +67,15 @@ export default function CompanyListPage() {
                       className="w-full h-full object-contain p-[10px]"
                     />
                   </div>
-                  <h3 className="font-bold sm:text-[18px] text-[14px] text-[#121212] sm:mb-[24px] mb-[16px] mx-[16px] text-center line-clamp-2">
+                  <h3 className="font-bold sm:text-[18px] text-[14px] text-slate-900 sm:mb-[24px] mb-[16px] mx-[16px] text-center line-clamp-2">
                     {item.title}{" "}
                   </h3>
-                  <div className="bg-[#F7F7F7] py-[12px] px-[16px] flex items-center sm:justify-between justify-center flex-wrap gap-[12px]">
-                    <div className="font-[400] text-[14px] text-[#414042]">
+                  <div className="bg-slate-50 py-[12px] px-[16px] flex items-center sm:justify-between justify-center flex-wrap gap-[12px]">
+                    <div className="font-[400] text-[14px] text-slate-600">
                       {item.location}
                     </div>
-                    <div className="inline-flex items-center gap-[6px] font-[400] text-[14px] text-[#121212]">
-                      <FaUserTie className="text-[16px] text-[#000096]" />{" "}
+                    <div className="inline-flex items-center gap-[6px] font-[400] text-[14px] text-slate-900">
+                      <FaUserTie className="text-[16px] text-indigo-700" />{" "}
                       {item.jobCount} Việc làm
                     </div>
                   </div>

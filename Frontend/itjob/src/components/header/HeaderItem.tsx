@@ -18,7 +18,7 @@ const HeaderItem = ({
         <NavLink
           to={to}
           {...rest}
-          className="font-[500] text-[15px] block w-full py-[10px] px-[16px] hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-foreground dark:text-white rounded-md cursor-pointer"
+          className="font-[500] text-[15px] block w-full py-[10px] px-[16px] hover:bg-indigo-50 hover:text-indigo-700 dark:hover:bg-white/10 transition-colors text-foreground dark:text-white rounded-lg cursor-pointer"
         >
           {linkText}
         </NavLink>

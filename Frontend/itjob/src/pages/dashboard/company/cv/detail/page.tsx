@@ -83,7 +83,7 @@ export default function CompanyManageCVDetailPage(){
         {/* Breadcrumb / Header */}
         <div className="flex items-center justify-between mb-6">
             <div>
-                <Link to={`/dashboard/company/job/${jobId}/view`} className="text-sm text-gray-500 hover:text-[#0088FF] hover:underline mb-1 block">
+                <Link to={`/dashboard/company/job/${jobId}/view`} className="text-sm text-gray-500 hover:text-indigo-600 hover:underline mb-1 block">
                     &larr; Quay lại danh sách CV
                 </Link>
                 <h1 className="text-2xl font-bold text-gray-800">Chi tiết hồ sơ ứng viên</h1>
@@ -95,7 +95,7 @@ export default function CompanyManageCVDetailPage(){
             
             {/* CỘT TRÁI: THÔNG TIN CÁ NHÂN */}
             <div className="md:col-span-1 space-y-6">
-                <div className="bg-white p-6 rounded-lg border border-[#DEDEDE] shadow-sm">
+                <div className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
                     <div className="flex flex-col items-center text-center mb-6">
                         <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 mb-3">
                             <User size={40} />
@@ -118,7 +118,7 @@ export default function CompanyManageCVDetailPage(){
                 </div>
 
                 {/* ACTION BUTTONS */}
-                <div className="bg-white p-6 rounded-lg border border-[#DEDEDE] shadow-sm space-y-3">
+                <div className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm space-y-3">
                     <h3 className="font-semibold text-gray-700 mb-2">Hành động</h3>
                     
                     <Button 
@@ -145,7 +145,7 @@ export default function CompanyManageCVDetailPage(){
                 
                 {/* Phần Thư giới thiệu */}
                 {cvData.referral && 
-                <div className="bg-white p-6 rounded-lg border border-[#DEDEDE] shadow-sm">
+                <div className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
                     <h3 className="font-bold text-lg mb-4 text-gray-800 flex items-center justify-between">
                         <span>Thư giới thiệu</span>
                         <span className="text-xs font-normal text-gray-500 bg-gray-100 px-2 py-1 rounded">PDF Document</span>
@@ -157,7 +157,7 @@ export default function CompanyManageCVDetailPage(){
                         
                         <div className="flex gap-3">
                             {/* NÚT MỞ FILE (THAY IFRAME) */}
-                            <Button onClick={handleOpenFile} className="bg-[#0088FF] hover:bg-blue-700 text-white">
+                            <Button onClick={handleOpenFile} className="bg-indigo-600 hover:bg-indigo-700 text-white">
                                 <Eye className="mr-2 h-4 w-4" /> Xem thư giới thiệu
                             </Button>
                             
@@ -174,7 +174,7 @@ export default function CompanyManageCVDetailPage(){
                 
 
                 {/* Phần File CV */}
-                <div className="bg-white p-6 rounded-lg border border-[#DEDEDE] shadow-sm">
+                <div className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
                     <h3 className="font-bold text-lg mb-4 text-gray-800 flex items-center justify-between">
                         <span>File CV đính kèm</span>
                         <span className="text-xs font-normal text-gray-500 bg-gray-100 px-2 py-1 rounded">PDF Document</span>
@@ -186,7 +186,7 @@ export default function CompanyManageCVDetailPage(){
                         
                         <div className="flex gap-3">
                             {/* NÚT MỞ FILE (THAY IFRAME) */}
-                            <Button onClick={handleOpenFile} className="bg-[#0088FF] hover:bg-blue-700 text-white">
+                            <Button onClick={handleOpenFile} className="bg-indigo-600 hover:bg-indigo-700 text-white">
                                 <Eye className="mr-2 h-4 w-4" /> Xem File CV
                             </Button>
                             

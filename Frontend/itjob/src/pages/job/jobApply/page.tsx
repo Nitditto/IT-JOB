@@ -266,7 +266,7 @@ const JobApplication = () => {
           <div className="pt-4">
             <button
               type="submit" disabled={isLoading}
-              className="cursor-pointer w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-red-600 hover:bg-red-700 disabled:bg-gray-400 transition-colors"
+              className="cursor-pointer w-full flex justify-center py-3 px-4 border border-transparent rounded-full shadow-sm text-base font-medium text-white bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 transition-colors"
             >
               {isLoading ? 'Đang gửi...' : 'Gửi CV của tôi'}
             </button>
