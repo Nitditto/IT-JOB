@@ -1,0 +1,34 @@
+{
+  "brand": "IT.JOB",
+  "tagline": "Việc làm IT cho developer",
+  "brief": "Nền tảng tuyển dụng IT Việt Nam: ứng viên nộp CV, công ty đăng tin và duyệt hồ sơ. Logo cần hiện đại, đáng tin, gần gũi và nhận ra ngay ở 16 px.",
+  "adjectives": ["hiện đại", "đáng tin", "gần gũi", "tham vọng"],
+  "criteria": "Thành công: nhận ra ở 16 px, hoạt động một màu, tách biệt khỏi logo tuyển dụng quen thuộc, giữ dấu chấm trong tên làm điểm nhận diện.",
+  "industry": "software",
+  "mockups": ["app-icon", "website", "favicon-tab", "social", "business-card", "sticker"],
+  "nav": ["Việc làm", "Công ty", "Hồ sơ & CV"],
+  "brand_color": "#0A66C2",
+  "greyscale": false,
+  "final": true,
+  "designer": "",
+  "concepts": [
+    {
+      "name": "Tile IT.",
+      "symbol": "../source/itjob-symbol-color.svg",
+      "lockup": "../source/itjob-horizontal-color.svg",
+      "stacked": "../source/itjob-stacked-color.svg",
+      "symbol_on_tile": "../variants/itjob-symbol-white.svg",
+      "lockup_on_tile": "../variants/itjob-horizontal-white.svg",
+      "symbol_on_dark": "../source/itjob-symbol-on-dark.svg",
+      "lockup_on_dark": "../source/itjob-horizontal-on-dark.svg",
+      "idea": "Monogram IT. khoét âm bản trong ô vuông bo góc; dấu chấm của tên là nét thứ ba, lockup đọc liền thành IT.JOB.",
+      "rationale": [
+        "Mạnh nhất ở cỡ nhỏ: dùng thẳng làm favicon và app icon",
+        "Dấu chấm hổ phách là điểm nhận diện riêng, vừa là dấu chấm của tên vừa là người được tuyển",
+        "Âm bản thật (lỗ khoét) nên đổi được sang mọi nền và bản một màu"
+      ]
+    }
+  ],
+  "recommendation": "Tile IT. — rõ ở 16 px, có điểm nhận diện riêng (dấu chấm), và là nền tảng cho hệ icon của dashboard.",
+  "next_steps": ["Duyệt bản vẽ và màu", "Tích hợp vào frontend (header, sidebar, favicon)", "Tra cứu nhãn hiệu trước khi dùng chính thức"]
+}
