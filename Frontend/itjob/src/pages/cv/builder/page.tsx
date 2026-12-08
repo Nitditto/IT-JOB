@@ -261,7 +261,7 @@ export default function CVBuilderPage() {
                     </div>
                     <button
                         onClick={() => dismissSuggestion(fieldKey)}
-                        className="flex-shrink-0 text-indigo-400 hover:text-indigo-700"
+                        className="flex h-8 w-8 flex-shrink-0 items-center justify-center text-indigo-400 hover:text-indigo-700"
                     >
                         ×
                     </button>
@@ -297,7 +297,7 @@ export default function CVBuilderPage() {
             <button
                 onClick={() => handleAISuggest(field, text, fieldKey)}
                 disabled={isLoading}
-                className={`flex items-center gap-1 rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-200 ${isLoading ? 'cursor-not-allowed opacity-70' : ''}`}
+                className={`flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-200 ${isLoading ? 'cursor-not-allowed opacity-70' : ''}`}
             >
                 {isLoading ? (
                     <FaSpinner size={10} className="animate-spin" />
@@ -310,11 +310,11 @@ export default function CVBuilderPage() {
     }
 
     return (
-        <div className="flex h-screen overflow-hidden bg-slate-100 font-sans">
+        <div className="flex flex-col bg-slate-100 font-sans lg:h-screen lg:flex-row lg:overflow-hidden">
             {/* LEFT PANEL: Editor */}
-            <div className="z-10 flex w-1/2 flex-col border-r border-slate-200 bg-white shadow-xl">
+            <div className="z-10 flex h-[90vh] w-full flex-col border-b border-slate-200 lg:h-auto lg:w-1/2 lg:border-b-0 lg:border-r bg-white shadow-xl">
                 {/* Header */}
-                <div className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-6">
+                <div className="flex min-h-16 flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-2 lg:px-6">
                     <div className="flex items-center gap-4">
                         <Link
                             to="/cv/templates"
@@ -338,24 +338,24 @@ export default function CVBuilderPage() {
                         </div>
                     </div>
 
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
                         <button 
                             onClick={handleReset}
-                            className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-red-600"
+                            className="flex items-center gap-2 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-red-600"
                         >
                             <FaUndo /> Đặt về mặc định
                         </button>
                         <button 
                             onClick={handleDownloadPDF}
                             disabled={isDownloading}
-                            className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-indigo-600 disabled:opacity-50"
+                            className="flex items-center gap-2 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-indigo-600 disabled:opacity-50"
                         >
                             {isDownloading ? <FaSpinner className="animate-spin" /> : <FaDownload />} 
                             {isDownloading ? "Đang tạo..." : "Tải PDF"}
                         </button>
                         <button 
                             onClick={handleSave}
-                            className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors ${isSaved ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-slate-900 hover:bg-slate-800'}`}
+                            className={`flex items-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors ${isSaved ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-indigo-600 hover:bg-indigo-700'}`}
                         >
                             {isSaved ? <FaCheck /> : <FaSave />} {isSaved ? "Đã lưu" : "Lưu"}
                         </button>
@@ -379,7 +379,7 @@ export default function CVBuilderPage() {
                 </div>
 
                 {/* Editor Content Area */}
-                <div className="scrollbars-hide flex-1 overflow-y-auto p-6">
+                <div className="scrollbars-hide flex-1 overflow-y-auto p-4 lg:p-6">
                     {activeTab === 'content' && (
                         <div className="space-y-8">
                             {/* Section: Personal Info */}
@@ -387,8 +387,8 @@ export default function CVBuilderPage() {
                                 <h2 className="mb-4 border-b border-slate-200 pb-2 text-lg font-bold text-slate-800">
                                     Thông tin cá nhân
                                 </h2>
-                                <div className="grid grid-cols-2 gap-4">
-                                    <div className="col-span-2">
+                                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                    <div className="sm:col-span-2">
                                         <label className="mb-1 block text-xs font-semibold text-slate-600 uppercase">
                                             Họ Tên
                                         </label>
@@ -404,7 +404,7 @@ export default function CVBuilderPage() {
                                             className="line-clamp-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
                                         />
                                     </div>
-                                    <div className="cols-span-1">
+                                    <div>
                                         <label className="mb-1 block text-xs font-extrabold text-slate-600 uppercase">
                                             Số điện thoại
                                         </label>
@@ -420,7 +420,7 @@ export default function CVBuilderPage() {
                                         />
                                         
                                     </div>
-                                    <div className="cols-span-1">
+                                    <div>
                                         <label className="mb-1 block text-xs font-extrabold text-slate-600 uppercase">
                                             Địa chỉ                                        
                                         </label>
@@ -492,7 +492,7 @@ export default function CVBuilderPage() {
                                                 ]
                                             })
                                         }
-                                        className="text-xs font-medium text-indigo-600 bg-indigo-50 px-2 py-1 rounded-md hover:bg-indigo-100 transition-colors"
+                                        className="whitespace-nowrap text-xs font-medium text-indigo-600 bg-indigo-50 px-2 py-1 rounded-md hover:bg-indigo-100 transition-colors"
                                     >
                                         + Thêm học vấn
                                     </button>
@@ -504,12 +504,12 @@ export default function CVBuilderPage() {
                                                 const newEdu = cvData.education.filter((_, i) => i !== idx);
                                                 setCvData({ ...cvData, education: newEdu });
                                             }}
-                                            className="absolute top-2 right-2 text-slate-400 opacity-0 transition-opacity group-hover:opacity-100 hover:text-red-500"
+                                            className="absolute right-1 top-1 flex h-8 w-8 items-center justify-center text-slate-400 transition-opacity hover:text-red-500 md:opacity-0 md:group-hover:opacity-100"
                                         >
                                             ×
                                         </button>
-                                        <div className="grid grid-cols-2 gap-3 mb-3">
-                                            <div className="col-span-2">
+                                        <div className="mb-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                            <div className="sm:col-span-2">
                                                 <label className="mb-1 block text-xs font-semibold text-slate-500">Trường / Trung tâm</label>
                                                 <input
                                                     type="text"
@@ -601,7 +601,7 @@ export default function CVBuilderPage() {
                                             ]
                                             })
                                         }
-                                        className="text-xs font-medium text-indigo-600 bg-indigo-50 px-2 py-1 rounded-md flex items-center gap-1 hover:bg-indigo-100 transition-colors"
+                                        className="whitespace-nowrap text-xs font-medium text-indigo-600 bg-indigo-50 px-2 py-1 rounded-md flex items-center gap-1 hover:bg-indigo-100 transition-colors"
                                         >
                                         + Thêm kinh nghiệm
                                     </button>
@@ -612,10 +612,10 @@ export default function CVBuilderPage() {
                                         key={idx}
                                         className="group relative mb-4 rounded-xl border border-slate-200 bg-slate-50 p-4"
                                     >
-                                        <button className="absolute top-2 right-2 text-slate-400 opacity-0 transition-opacity group-hover:opacity-100 hover:text-red-500">
+                                        <button className="absolute right-1 top-1 flex h-8 w-8 items-center justify-center text-slate-400 transition-opacity hover:text-red-500 md:opacity-0 md:group-hover:opacity-100">
                                             ×
                                         </button>
-                                        <div className="mb-3 grid grid-cols-2 gap-3">
+                                        <div className="mb-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                                             <div>
                                                 <label className="mb-1 block text-xs font-semibold text-slate-500">
                                                     Công ty
@@ -753,7 +753,7 @@ export default function CVBuilderPage() {
                                                         skills: newSkills,
                                                     })
                                                 }}
-                                                className="text-xs text-slate-400 hover:text-red-500"
+                                                className="flex h-8 w-8 shrink-0 items-center justify-center text-slate-400 hover:text-red-500"
                                             >
                                                 ×
                                             </button>
@@ -781,7 +781,7 @@ export default function CVBuilderPage() {
                                 <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-800">
                                     <FaFont /> Phông chữ
                                 </h3>
-                                <div className="grid grid-cols-2 gap-3">
+                                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                                     <button
                                         onClick={() =>
                                             setDesign({
@@ -904,7 +904,7 @@ export default function CVBuilderPage() {
             </div>
 
             {/* RIGHT PANEL: Live Preview A4 */}
-            <div className="relative flex w-1/2 flex-col overflow-hidden bg-slate-200">
+            <div className="relative flex h-[80vh] w-full flex-col overflow-hidden bg-slate-200 lg:h-auto lg:w-1/2">
                 {/* Toolbar preview */}
                 <div className="pointer-events-none absolute top-4 right-0 left-0 z-10 flex justify-center">
                     <div className="pointer-events-auto flex items-center gap-4 rounded-full bg-slate-900/80 px-4 py-2 text-sm font-medium text-white shadow-xl backdrop-blur">
@@ -913,7 +913,7 @@ export default function CVBuilderPage() {
                         <button 
                             onClick={handleDownloadPDF} 
                             disabled={isDownloading}
-                            className="flex items-center gap-2 transition-colors hover:text-indigo-300 disabled:opacity-50"
+                            className="flex items-center gap-2 whitespace-nowrap transition-colors hover:text-indigo-300 disabled:opacity-50"
                         >
                             {isDownloading ? <FaSpinner className="animate-spin" /> : <FaDownload />} Tải PDF (A4)
                         </button>
@@ -921,7 +921,7 @@ export default function CVBuilderPage() {
                 </div>
 
                 {/* The CV Paper */}
-                <div className="flex flex-1 items-start justify-center overflow-y-auto p-12">
+                <div className="flex flex-1 items-start justify-center overflow-auto p-4 pt-16 lg:p-12">
                     <CVPreview 
                         cvData={cvData} 
                         design={design} 
